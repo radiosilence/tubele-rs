@@ -22,7 +22,7 @@ No answer reaches the browser before its board is finished. The answer station e
 
 ## CI/CD
 
-`.github/workflows/ci-cd.yml` is one pipeline, the same shape as slsk-mcp's. CI ends in `Checks`, the only status a ruleset should require; CD runs after it on main. The `changes` job decides from the diff which domains a change touches (`rust`, `web`, `package`, `docker`, `deps`), as allowlists of paths: a new top-level directory of code needs adding to its domain. The static musl binaries are built once per architecture and the `scratch` image only copies them in.
+`.github/workflows/ci-cd.yml` is one pipeline, the same shape as séanced's. CI ends in `Checks`, the only status a ruleset should require; CD runs after it on main. The `changes` job decides from the diff which domains a change touches (`rust`, `web`, `package`, `docker`, `deps`), as allowlists of paths: a new top-level directory of code needs adding to its domain. The static musl binaries are built once per architecture and the `scratch` image only copies them in.
 
 ## Check
 
