@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.5
+
+### Internal
+
+- **Cargo dependencies updated.** `cargo update` moves 40 crate(s) to their newest releases: `anyhow`, `async-compression`, `brotli`, `brotli-decompressor`, `bytes`, `cc`, `compression-codecs`, `crc32fast`, `datastar`, `errno`, `find-msvc-tools`, `flate2`, `form_urlencoded`, `hashbrown`, `http`, `hyper`, `itoa`, `jiff`, `jiff-core`, `jiff-static`, `jiff-tzdb`, `mime`, `mio`, `pin-project-lite`, `rand`, `regex-automata`, `regex-syntax`, `rustc-hash`, `smallvec`, `sqlite-wasm-rs`, `syn`, `winnow`, `zlib-rs`, `zstd`, `zstd-safe`, `zstd-sys`.
+
 ## 0.1.4
 
 ### Changed
