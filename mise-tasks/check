@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+#MISE description="What CI checks, short of the audit and the release builds"
+set -euo pipefail
+actionlint
+git diff --quiet Cargo.lock || { echo 'Cargo.lock has uncommitted changes'; exit 1; }
+cargo fmt --all -- --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --locked
+(cd deploy/pulumi && npm run -s check && npm run -s build)
+mise run css:fresh
+mise-tasks/changelog/test
+mise-tasks/changelog/_default --lint
+mise run versions
