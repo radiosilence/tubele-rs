@@ -31,7 +31,7 @@ cargo run          # http://localhost:8080, database in ./tubele.db
 | `DATABASE_PATH` | `tubele.db`             | The SQLite file; created and migrated on start           |
 | `SITE_URL`      | `http://localhost:8080` | The public origin, used in share links and the canonical |
 
-After changing `styles/`, a template or the class strings in `src/`, run `just css`: the compiled `assets/app.css` is committed because the binary embeds it.
+After changing `styles/`, a template or the class strings in `src/`, run `mise run web:css`: the compiled `assets/app.css` is committed because the binary embeds it.
 
 ## How it is put together
 
@@ -55,7 +55,7 @@ Analytics, the `/stats` dashboard and the disabled trend and journey hints from 
 
 ## Releasing
 
-`just release patch|minor|major` opens a release PR that bumps the crate, the Pulumi package and the image version it pins together. Merging it pushes the image, publishes the package and creates the GitHub release. See `CLAUDE.md`.
+`mise run release patch|minor|major` opens a release PR that bumps the crate, the Pulumi package and the image version it pins together. Merging it pushes the image, publishes the package and creates the GitHub release. See `CLAUDE.md`.
 
 ## Licence and attribution
 

@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+#MISE description="Compile the stylesheet from styles/"
+#
+# Compile the stylesheet from styles/. The output is committed because the
+# server embeds it; CI fails a build where it is stale.
+set -euo pipefail
+tailwindcss --optimize --input styles/app.css --output assets/app.css
