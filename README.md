@@ -1,3 +1,5 @@
+<img alt="" src="assets/icon.svg" width="96">
+
 # Tubele
 
 A daily London station guessing game. Six guesses; each one tells you how many stops away the answer is by train, whether it is in the same fare zone, and which lines it shares. Every miss reveals another clue.
