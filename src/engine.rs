@@ -7,7 +7,7 @@ use std::collections::{BTreeSet, HashMap, HashSet, VecDeque};
 
 use anyhow::{Context, Result, bail};
 use base64::Engine as _;
-use jiff::{Timestamp, ToSpan, Zoned, civil::Date, tz::TimeZone};
+use jiff::{Timestamp, ToSpan, ZonedDateTime, civil::Date, tz::TimeZone};
 use serde::Deserialize;
 
 #[derive(Debug, Clone, Deserialize)]
@@ -319,18 +319,18 @@ impl Network {
     /// Puzzle #1 is the epoch date in London. Counting London calendar days,
     /// never subtracting instants, keeps the rollover at midnight all year.
     pub fn puzzle_number(&self, now: Timestamp) -> i64 {
-        let today = now.to_zoned(london()).date();
+        let today = now.to_zoned_datetime(london()).date();
         i64::from((today - self.epoch).get_days()) + 1
     }
 }
 
 /// Milliseconds until the London date next changes, honest across DST.
 pub fn ms_until_next_puzzle(now: Timestamp) -> i64 {
-    let here: Zoned = now.to_zoned(london());
+    let here: ZonedDateTime = now.to_zoned_datetime(london());
     let tomorrow = here
         .date()
         .checked_add(1.day())
-        .and_then(|d| d.to_zoned(london()))
+        .and_then(|d| d.to_zoned_datetime(london()))
         .expect("tomorrow exists in London");
     (tomorrow.timestamp().as_millisecond() - now.as_millisecond()).max(0)
 }
