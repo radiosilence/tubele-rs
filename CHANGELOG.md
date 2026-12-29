@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.8
+
+### Internal
+
+- **Cargo dependencies updated.** `tokio`.
+- **Cargo dependencies updated.** `askama_datastar`, `jiff`, `rusqlite`.
+
 ## 0.1.7
 
 ### Internal
