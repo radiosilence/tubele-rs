@@ -14,7 +14,7 @@ axum = "0.8.9"
 axum-extra = { version = "0.12.6", features = ["cookie"] }
 base64 = "0.23.1"
 jiff = { version = "1.0.0", features = ["tzdb-bundle-always"] }
-mimalloc = "0.1.52"
+mimalloc = "3.0.0"
 rand = "0.10.3"
 rusqlite = { version = "0.44", features = ["bundled"] }
 serde = { version = "1.0.229", features = ["derive"] }
