@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.9
+
+### Internal
+
+- **Cargo dependencies updated.** `axum-extra`, `mimalloc`.
+
 ## 0.1.8
 
 ### Internal
